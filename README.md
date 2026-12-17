@@ -1,33 +1,40 @@
-[![Maintainability](https://api.codeclimate.com/v1/badges/e44605df0cb27199d63f/maintainability)](https://codeclimate.com/github/nisevi/thanoscase/maintainability) [![Test Coverage](https://api.codeclimate.com/v1/badges/e44605df0cb27199d63f/test_coverage)](https://codeclimate.com/github/nisevi/thanoscase/test_coverage) [![Build Status](https://semaphoreci.com/api/v1/nisevi/thanoscase/branches/master/shields_badge.svg)](https://semaphoreci.com/nisevi/thanoscase) [![Gem Version](https://badge.fury.io/rb/thanoscase.svg)](https://badge.fury.io/rb/thanoscase) 
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fnisevi%2Fthanoscase.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fnisevi%2Fthanoscase?ref=badge_shield) 
+[![CI](https://github.com/nisevi/thanoscase/actions/workflows/ci.yml/badge.svg)](https://github.com/nisevi/thanoscase/actions/workflows/ci.yml) [![Gem Version](https://badge.fury.io/rb/thanoscase.svg)](https://badge.fury.io/rb/thanoscase)
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fnisevi%2Fthanoscase.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fnisevi%2Fthanoscase?ref=badge_shield)
 
 # Thanoscase
 
-Wipes out your strings from the universe
+Wipes out your strings from the universe.
 
-# Installation
+## Installation
 
-In your gemfile:
+Requires Ruby 3.3 or newer.
 
-```ruby
-gem 'thanoscase'
-``` 
+Add it to your Gemfile:
 
-or in the console:
+```sh
+bundle add thanoscase
+```
 
-```ruby
+or install it directly:
+
+```sh
 gem install thanoscase
 ```
 
-# Usage
+## Usage
 
-This gem MonkeyPatches the String class for adding two new methods:
+```ruby
+require 'thanoscase'
+```
+
+This gem monkey patches the `String` class to add two methods:
 
 ```ruby
 class String
   def thanoscase!
     return self if empty?
-    half_universe = length/2
+
+    half_universe = length / 2
     half_universe.times { slice!(rand(length)) }
     self
   end
@@ -38,7 +45,7 @@ class String
 end
 ```
 
-It will randomly eliminate half the characters you have in the string:
+It randomly wipes out half the characters of the string. The survivors keep their original order:
 
 ```ruby
 "Marvel Universe".thanoscase # "arel Uve"
@@ -46,37 +53,63 @@ It will randomly eliminate half the characters you have in the string:
 "Marvel Universe".thanoscase # "Marel ie"
 ```
 
-- If the amount of characters is even you will get half of them as return.
+- With an even number of characters, half of them survive.
   ```ruby
-    "1234".thanoscase # "14"
-    "1234".thanoscase # "12"
-    "1234".thanoscase # "34"
+  "1234".thanoscase # "14"
+  "1234".thanoscase # "12"
+  "1234".thanoscase # "34"
   ```
-- If the amount of characters is odd you will get half of them plus one.
+- With an odd number of characters, half of them plus one survive.
   ```ruby
-    "123".thanoscase # "23"
-    "123".thanoscase # "12"
-    "123".thanoscase # "13"
+  "123".thanoscase # "23"
+  "123".thanoscase # "12"
+  "123".thanoscase # "13"
   ```
-- If you try to apply this method to an empty string, it will return the same empty string.
+- An empty string stays empty.
   ```ruby
-    "".thanoscase # ""
+  "".thanoscase # ""
+  ```
+- It counts characters, not bytes, so multibyte strings work as expected.
+  ```ruby
+  "ñandú🫰".thanoscase # "ñdú"
   ```
 
-You can also modify the object it`self` like so:
+### In place
+
+`thanoscase` returns a new string and leaves the original alone. `thanoscase!` modifies the string itself and returns it:
 
 ```ruby
-str = "Avengers"
-# "Avengers"
-str.thanoscase
-# "Aves"
-str
-# "Avengers"
-str.thanoscase!
-# "vegr"
-str
-# "vegr"
+str = +"Avengers" # unary plus gives you a mutable copy of the literal
+str.thanoscase  # => "Aves"
+str             # => "Avengers"
+str.thanoscase! # => "vegr"
+str             # => "vegr"
 ```
 
+`thanoscase` works on frozen strings. `thanoscase!` raises `FrozenError` on them, like any other bang method that mutates a string.
+
+### Reproducible snaps
+
+The characters are picked with `Kernel#rand`, so seeding the generator gives you the same result every time:
+
+```ruby
+srand(42)
+"Marvel Universe".thanoscase # always the same survivors for seed 42
+```
+
+## Development
+
+```sh
+bundle install
+bundle exec rake   # runs the specs and RuboCop
+```
+
+See the [CHANGELOG](CHANGELOG.md) for release notes.
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
 ## License
+
+Released under the [MIT License](LICENSE).
+
 [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fnisevi%2Fthanoscase.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2Fnisevi%2Fthanoscase?ref=badge_large)

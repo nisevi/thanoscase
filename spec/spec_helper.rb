@@ -2,10 +2,12 @@
 
 require 'simplecov'
 SimpleCov.start do
-  add_filter 'spec'
+  add_filter '/spec/'
+  enable_coverage :branch
+  minimum_coverage line: 100, branch: 100
 end
 
-require_relative '../lib/thanoscase'
+require 'thanoscase'
 
 RSpec.configure do |config|
   config.expect_with :rspec do |expectations|
@@ -15,4 +17,7 @@ RSpec.configure do |config|
     mocks.verify_partial_doubles = true
   end
   config.shared_context_metadata_behavior = :apply_to_host_groups
+  config.disable_monkey_patching!
+  config.order = :random
+  Kernel.srand config.seed
 end
