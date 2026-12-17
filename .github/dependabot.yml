@@ -3,8 +3,11 @@ updates:
   - package-ecosystem: bundler
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
+    groups:
+      development:
+        patterns: ['*']
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly

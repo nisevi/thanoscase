@@ -16,12 +16,11 @@ Gem::Specification.new do |s|
 
   s.metadata = {
     'homepage_uri' => s.homepage,
-    'source_code_uri' => s.homepage,
     'changelog_uri' => "#{s.homepage}/blob/master/CHANGELOG.md",
     'bug_tracker_uri' => "#{s.homepage}/issues",
     'rubygems_mfa_required' => 'true'
   }
 
-  s.files = Dir['lib/**/*.rb', 'README.md', 'LICENSE', 'CHANGELOG.md']
+  s.files = Dir['lib/**/*.rb', 'README.md', 'LICENSE', 'CHANGELOG.md', 'SECURITY.md']
   s.require_paths = ['lib']
 end

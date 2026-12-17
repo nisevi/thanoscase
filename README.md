@@ -106,6 +106,8 @@ bundle exec rake   # runs the specs and RuboCop
 
 See the [CHANGELOG](CHANGELOG.md) for release notes.
 
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
 ## License
 
 Released under the [MIT License](LICENSE).

@@ -10,9 +10,11 @@
 - README: fix the in-place example to avoid the Ruby 3.4+ chilled string warning; document frozen strings, multibyte strings and seeding with `srand`.
 
 ### Added
-- GitHub Actions CI on Ruby 3.3, 3.4 and 4.0, plus RuboCop.
-- Dependabot for Bundler and GitHub Actions.
-- Specs for `#thanoscase!`, empty, single-character, frozen and multibyte strings.
+- GitHub Actions CI on Ruby 3.3, 3.4 and 4.0 (plus Ruby head as an early warning), RuboCop and `gem build`.
+- Dependency audit with `bundle-audit` and CodeQL analysis (Ruby and Actions), with every action pinned to a commit SHA.
+- Dependabot for Bundler and GitHub Actions, with auto-merge once CI passes.
+- `SECURITY.md` with private vulnerability reporting.
+- Specs for `#thanoscase!`, empty, single-character, frozen and multibyte strings; 100% line and branch coverage enforced.
 - `Rakefile` with `spec`, `rubocop` and release tasks.
 
 ## 0.0.3
