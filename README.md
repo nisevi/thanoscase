@@ -1,5 +1,4 @@
 [![CI](https://github.com/nisevi/thanoscase/actions/workflows/ci.yml/badge.svg)](https://github.com/nisevi/thanoscase/actions/workflows/ci.yml) [![Gem Version](https://badge.fury.io/rb/thanoscase.svg)](https://badge.fury.io/rb/thanoscase)
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fnisevi%2Fthanoscase.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fnisevi%2Fthanoscase?ref=badge_shield)
 
 # Thanoscase
 
@@ -111,5 +110,3 @@ To report a vulnerability, see [SECURITY.md](SECURITY.md).
 ## License
 
 Released under the [MIT License](LICENSE).
-
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fnisevi%2Fthanoscase.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2Fnisevi%2Fthanoscase?ref=badge_large)

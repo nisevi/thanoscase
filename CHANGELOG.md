@@ -5,7 +5,7 @@
 ### Changed
 - Require Ruby 3.3 or newer (Ruby 2.7 is end of life).
 - Move development dependencies to the Gemfile and update them (RSpec 3.13, RuboCop 1.93, SimpleCov 1.3).
-- Ship only `lib/`, `README.md`, `LICENSE` and `CHANGELOG.md` in the gem.
+- Ship only `lib/`, `README.md`, `LICENSE`, `CHANGELOG.md` and `SECURITY.md` in the gem.
 - Add gem metadata and require MFA for publishing.
 - README: fix the in-place example to avoid the Ruby 3.4+ chilled string warning; document frozen strings, multibyte strings and seeding with `srand`.
 
