@@ -79,7 +79,6 @@ PLATFORMS
   arm-linux-gnu
   arm-linux-musl
   arm64-darwin
-  arm64-darwin-23
   ruby
   x86_64-darwin
   x86_64-linux
