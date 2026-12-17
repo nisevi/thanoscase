@@ -2,16 +2,21 @@ name: Dependabot rebase
 
 # master requires branches to be up to date before merging. When two
 # Dependabot pull requests are open and one merges, the other falls behind
-# and its auto-merge waits until it is rebased. Merges made by auto-merge use
-# GITHUB_TOKEN, which does not trigger workflows on push, so this also runs
-# on a schedule and asks Dependabot to rebase every pull request that is
-# behind. Dependabot's force-push re-runs CI and auto-merge takes it from there.
+# and its auto-merge waits until it is rebased. This asks Dependabot to
+# rebase every Dependabot pull request that is behind master.
+#
+# The comment must come from a user: Dependabot ignores commands posted by
+# github-actions[bot]. DEPENDABOT_REBASE_TOKEN is a fine-grained personal
+# access token of the repository owner with "Pull requests: Read and write".
+#
+# Merges made by auto-merge use GITHUB_TOKEN and do not trigger push
+# workflows, so this also runs every hour.
 
 on:
   push:
     branches: [master]
   schedule:
-    - cron: '23 */6 * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
       pr:
@@ -25,15 +30,17 @@ jobs:
   rebase:
     if: github.repository == 'nisevi/thanoscase'
     runs-on: ubuntu-latest
-    permissions:
-      pull-requests: write
     steps:
       - name: Ask Dependabot to rebase pull requests that are behind
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.DEPENDABOT_REBASE_TOKEN }}
           GH_REPO: ${{ github.repository }}
           FORCED_PR: ${{ inputs.pr }}
         run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::DEPENDABOT_REBASE_TOKEN secret is not set; Dependabot ignores rebase requests from github-actions[bot]."
+            exit 1
+          fi
           if [ -n "$FORCED_PR" ]; then
             prs="$FORCED_PR"
           else
