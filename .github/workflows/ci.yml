@@ -13,9 +13,6 @@ jobs:
     name: Ruby ${{ matrix.ruby }}
     runs-on: ubuntu-latest
     continue-on-error: ${{ matrix.experimental }}
-    env:
-      # Precompiled native gems (prism) don't support Ruby head yet; build from source there
-      BUNDLE_FORCE_RUBY_PLATFORM: ${{ matrix.experimental }}
     strategy:
       fail-fast: false
       matrix:
