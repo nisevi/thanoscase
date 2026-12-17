@@ -1,4 +1,4 @@
-[![Maintainability](https://api.codeclimate.com/v1/badges/e44605df0cb27199d63f/maintainability)](https://codeclimate.com/github/nisevi/thanoscase/maintainability) [![Test Coverage](https://api.codeclimate.com/v1/badges/e44605df0cb27199d63f/test_coverage)](https://codeclimate.com/github/nisevi/thanoscase/test_coverage) [![Build Status](https://semaphoreci.com/api/v1/nisevi/thanoscase/branches/master/shields_badge.svg)](https://semaphoreci.com/nisevi/thanoscase) [![Gem Version](https://badge.fury.io/rb/thanoscase.svg)](https://badge.fury.io/rb/thanoscase) 
+[![CI](https://github.com/nisevi/thanoscase/actions/workflows/ci.yml/badge.svg)](https://github.com/nisevi/thanoscase/actions/workflows/ci.yml) [![Gem Version](https://badge.fury.io/rb/thanoscase.svg)](https://badge.fury.io/rb/thanoscase) 
 [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fnisevi%2Fthanoscase.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fnisevi%2Fthanoscase?ref=badge_shield) 
 
 # Thanoscase
@@ -15,19 +15,22 @@ gem 'thanoscase'
 
 or in the console:
 
-```ruby
+```sh
 gem install thanoscase
 ```
 
+Requires Ruby 3.3 or newer.
+
 # Usage
 
-This gem MonkeyPatches the String class for adding two new methods:
+This gem monkey patches the String class for adding two new methods:
 
 ```ruby
 class String
   def thanoscase!
     return self if empty?
-    half_universe = length/2
+
+    half_universe = length / 2
     half_universe.times { slice!(rand(length)) }
     self
   end
@@ -63,7 +66,7 @@ It will randomly eliminate half the characters you have in the string:
     "".thanoscase # ""
   ```
 
-You can also modify the object it`self` like so:
+You can also modify the string in place with the bang version:
 
 ```ruby
 str = "Avengers"
@@ -78,5 +81,15 @@ str
 # "vegr"
 ```
 
-## License
+# Development
+
+```sh
+bundle install
+bundle exec rake   # runs the specs and RuboCop
+```
+
+# License
+
+Released under the [MIT License](LICENSE).
+
 [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fnisevi%2Fthanoscase.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2Fnisevi%2Fthanoscase?ref=badge_large)
